@@ -23,13 +23,16 @@ export const securityChecks = [
   { lang: "cpp", pattern: /<stdlib\.h>|system\s*\(|exec\s*\(|fork\s*\(|<unistd\.h>|<windows\.h>/i },
 ];
 
-export async function executeInSandbox(language: string, wrapperCode: string, timeLimitMs: number = 2000): Promise<SandboxResult> {
+// userCode is the untrusted submission and is what the denylist must scan. Scanning
+// wrapperCode instead blocks every Python submission, because the generated harness opens
+// with "import json / import sys" and trips the python pattern on its own preamble.
+export async function executeInSandbox(language: string, wrapperCode: string, userCode: string, timeLimitMs: number = 2000): Promise<SandboxResult> {
   const sandboxId = `exec-${Date.now()}-${Math.floor(Math.random() * 100000)}`;
   const tempDir = path.join(os.tmpdir(), "codeforge", sandboxId);
 
   const check = securityChecks.find(c => c.lang === language);
-  if (check && check.pattern.test(wrapperCode)) {
-    console.warn(`[SECURITY] Blocked malicious code in ${language}:`, wrapperCode.substring(0, 100) + "...");
+  if (check && check.pattern.test(userCode)) {
+    console.warn(`[SECURITY] Blocked malicious code in ${language}:`, userCode.substring(0, 100) + "...");
     return {
       stdout: "",
       stderr: "",

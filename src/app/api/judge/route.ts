@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
       
       const wrapperCode = generateWrapperCode(language, code, problem.metadata, parsedInputs);
       
-      const sandboxRes = await executeInSandbox(language, wrapperCode, 3000);
+      const sandboxRes = await executeInSandbox(language, wrapperCode, code, 3000);
       
       if (sandboxRes.compileError) {
         compileError = sandboxRes.compileError;

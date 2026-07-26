@@ -41,4 +41,12 @@ describe("judge security denylist", () => {
   ])("%s: %j is blocked=%s", (lang, code, blocked) => {
     expect(patternFor(lang as string).test(code as string)).toBe(blocked);
   });
+
+  // Why executeInSandbox scans userCode and never wrapperCode: the generated Python
+  // harness opens with "import json / import sys", which the python denylist matches. Scan
+  // the wrapper and every Python submission is rejected as malicious. Keep this test as the
+  // tripwire — if it ever stops matching, the reason for the userCode parameter is gone.
+  it("matches the generated python harness preamble, so only user code may be scanned", () => {
+    expect(patternFor("python").test("import json\nimport sys\n")).toBe(true);
+  });
 });
