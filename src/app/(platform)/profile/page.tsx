@@ -1,15 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
 import {
-  User,
   Calendar,
   Mail,
   Award,
   Sparkles,
-  Flame,
-  CheckCircle,
   TrendingUp,
   MapPin,
   Globe,

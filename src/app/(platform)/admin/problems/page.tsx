@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Search, Plus, Filter, MoreVertical, Edit2, Trash2, 
+  Search, Plus, Filter, Trash2, 
   Code, AlignLeft, TestTube, X, Hash, Clock, Cpu
 } from 'lucide-react';
 

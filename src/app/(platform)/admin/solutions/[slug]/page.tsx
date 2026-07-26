@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  UploadCloud, RefreshCw, Lock, Unlock, ChevronDown, Code, 
+import { RefreshCw, Lock, Unlock, ChevronDown, Code, 
   FileText, Activity, ShieldCheck, Play, ArrowLeft,
   TerminalSquare, CheckCircle2, AlertTriangle, Zap,
   BarChart3, Hash, BookOpen, Bug, SearchCode

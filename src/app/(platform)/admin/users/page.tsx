@@ -11,9 +11,7 @@ import {
   ArrowUpCircle,
   Zap,
   UserX,
-  UserCheck,
   Award,
-  ChevronDown,
 } from "lucide-react";
 
 // Mock Data

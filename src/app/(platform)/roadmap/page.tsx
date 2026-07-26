@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Lock, CheckCircle, Play, Star } from "lucide-react";
+import { Lock, CheckCircle, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLearningMemory } from "@/features/memory/LearningMemoryProvider";
 import { TopicCategory } from "@/features/memory/types";

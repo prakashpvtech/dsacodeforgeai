@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAntiCheating } from "../AntiCheatingProvider";
 import { motion, AnimatePresence } from "framer-motion";
-import { AlertTriangle, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 
 export function AntiCheatingEnforcer() {
   const { config, logSuspiciousActivity } = useAntiCheating();

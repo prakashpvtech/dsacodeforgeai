@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { GraphData } from "../generators";
-import { cn } from "@/lib/utils";
 
 interface GraphCanvasProps {
   graph: GraphData | undefined;

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Award, Edit2, Check, X, Shield, Star, Zap, Code, Terminal, Target } from "lucide-react";
+import { Award, Edit2, Check, Shield, Star, Zap, Code, Terminal, Target } from "lucide-react";
 
 const INITIAL_ACHIEVEMENTS = [
   { id: 1, title: "First Blood", description: "Complete your first task", xp: 100, icon: Target, color: "text-rose-400", bg: "bg-rose-400/10", border: "border-rose-400/30" },

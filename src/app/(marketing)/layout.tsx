@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Flame } from "lucide-react";
-import { motion } from "framer-motion";
 
 export default function MarketingLayout({
   children,

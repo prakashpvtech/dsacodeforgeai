@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { Trophy, Calendar, Clock, Star, Award, ChevronRight, Lock } from "lucide-react";
+import { Trophy, Calendar, Clock, ChevronRight, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ContestItem {

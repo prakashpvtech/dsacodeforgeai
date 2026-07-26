@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Route, Plus, GitMerge, Layers, Clock, ArrowRight, MoreHorizontal, MoveRight } from 'lucide-react';
+import { Route, Plus, GitMerge, Layers, Clock, ArrowRight, MoreHorizontal } from 'lucide-react';
 
 const mockRoadmaps = [
   { id: 1, title: "Frontend Mastery 2024", nodes: 42, estimatedTime: "12 weeks", status: "Active", color: "from-blue-500 to-cyan-400" },

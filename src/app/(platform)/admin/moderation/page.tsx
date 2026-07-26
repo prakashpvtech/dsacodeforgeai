@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { AlertTriangle, MessageSquare, Bot, Activity, CheckCircle, XCircle, Clock } from "lucide-react";
+import { AlertTriangle, MessageSquare, Bot, CheckCircle, XCircle, Clock } from "lucide-react";
 
 const STATS = [
   { label: "Pending Reports", value: "24", icon: AlertTriangle, color: "text-amber-400", bg: "bg-amber-400/10" },

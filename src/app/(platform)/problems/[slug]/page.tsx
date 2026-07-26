@@ -13,7 +13,6 @@ import {
   Clock,
   MessageSquare,
   BookOpen,
-  Send,
   Code2,
 } from "lucide-react";
 import { useProblem } from "@/features/problems/hooks/useProblem";

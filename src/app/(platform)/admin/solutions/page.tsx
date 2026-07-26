@@ -3,10 +3,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
-  AlertCircle, CheckCircle, Clock, FileText, BarChart, Code2, 
+  AlertCircle, CheckCircle, Clock, FileText, Code2, 
   Search, Filter, ArrowUpRight, ArrowDownRight, MoreVertical, Settings, ChevronLeft, ChevronRight, Zap
 } from 'lucide-react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAdminStore } from '@/features/admin/store/admin-store';
 

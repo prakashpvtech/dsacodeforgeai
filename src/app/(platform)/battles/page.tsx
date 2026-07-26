@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Trophy, Swords, Users, Search, Play, ArrowRight, ShieldCheck } from "lucide-react";
+import { Trophy, Swords, ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function BattlesPage() {
   const [inQueue, setInQueue] = useState(false);

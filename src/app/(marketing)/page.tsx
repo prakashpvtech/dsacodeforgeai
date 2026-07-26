@@ -4,12 +4,10 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Sparkles,
-  Lightbulb,
   Award,
   Terminal,
   Trophy,
   BrainCircuit,
-  ChevronRight,
   TrendingUp,
   ArrowRight,
 } from "lucide-react";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Trophy, Award, Flame, CheckCircle } from "lucide-react";
+import { Search, Trophy, Flame, CheckCircle } from "lucide-react";
 import { RankBadge } from "@/features/gamification/components/RankBadge";
 import { cn } from "@/lib/utils";
 

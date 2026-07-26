@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Flame,
   Award,
@@ -12,11 +10,8 @@ import {
   Clock,
   Play,
   CheckCircle,
-  XCircle,
-  HelpCircle,
 } from "lucide-react";
 import { XPBar } from "@/features/gamification/components/XPBar";
-import { RankBadge } from "@/features/gamification/components/RankBadge";
 import { useLearningMemory } from "@/features/memory/LearningMemoryProvider";
 
 export default function DashboardPage() {

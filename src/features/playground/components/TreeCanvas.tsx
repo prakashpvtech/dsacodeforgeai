@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { TreeNode } from "../generators";
-import { cn } from "@/lib/utils";
 
 interface TreeCanvasProps {
   rootNode: TreeNode | undefined;
