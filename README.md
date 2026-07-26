@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeForge AI
+
+[![CI](https://github.com/prakashpvtech/dsacodeforgeai/actions/workflows/ci.yml/badge.svg)](https://github.com/prakashpvtech/dsacodeforgeai/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**An AI-powered platform for practising data structures & algorithms** — solve coding
+problems in an in-browser editor, compete in contests and battles, track progress with
+gamification, and get help from an AI mentor. Built with **Next.js 16** and **TypeScript**.
+
+> Runs locally with `npm run dev`. This is a portfolio / learning project.
+
+---
+
+## Features
+
+- **Problems** — a catalog of DSA problems with difficulty levels, tags, and detailed statements.
+- **Playground** — an in-browser code editor (Monaco) for writing and running solutions.
+- **Contests & Battles** — timed contests and head-to-head coding battles.
+- **Leaderboard & Gamification** — points, streaks, and rankings to keep practice engaging.
+- **AI Mentor** — AI-assisted hints, explanations, and problem generation.
+- **Solutions** — reference solutions and write-ups per problem.
+- **Roadmap** — a structured learning path through DSA topics.
+- **Anti-cheating** — safeguards around submissions.
+- **Admin panel** — manage problems and platform settings (bcrypt-protected).
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Editor:** Monaco Editor (`@monaco-editor/react`)
+- **State:** Zustand
+- **Styling:** Tailwind CSS v4, Framer Motion, `lucide-react`
+- **Auth:** bcryptjs (admin credentials)
+- **Testing:** Jest + Testing Library (`ts-jest`)
+- **Deploy:** Netlify (`netlify.toml`)
 
 ## Getting Started
 
-First, run the development server:
+**Prerequisites:** Node.js 20+.
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment (for the admin panel)
+cp .env.example .env.local
+# then edit .env.local — see "Environment Variables" below
+
+# 3. Run the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open **http://localhost:3000**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `ADMIN_EMAIL` | For admin panel | Email used to sign in to the admin area. |
+| `ADMIN_PASSWORD_HASH` | For admin panel | **bcrypt hash** of the admin password (never plaintext). Generate with `node -e "console.log(require('bcryptjs').hashSync('your-password', 10))"`. |
 
-## Learn More
+> Copy `.env.example` → `.env.local`. Real `.env*` files are gitignored and must never be committed.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm test` | Jest test suite |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+dsacodeforgeai/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/          Authentication routes
+│   │   ├── (marketing)/     Public/marketing pages
+│   │   ├── (platform)/      App: problems, playground, contests, battles,
+│   │   │                    leaderboard, dashboard, profile, roadmap, admin
+│   │   └── api/             Route handlers
+│   ├── features/           Feature modules (problems, playground, contests,
+│   │                       gamification, ai-mentor, anti-cheating, admin, …)
+│   ├── components/         Shared UI components
+│   ├── lib/                Utilities, data, and core logic
+│   ├── types/              Shared TypeScript types
+│   └── utils/              Helpers
+├── public/                 Static assets
+├── next.config.ts
+└── netlify.toml
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT — see [LICENSE](LICENSE).
