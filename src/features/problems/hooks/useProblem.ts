@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { Problem, Submission } from "@/types/problem";
 import { PROBLEMS } from "@/lib/problems-data";
 import { useAuth } from "@/features/auth/AuthProvider";
+import { IS_HOSTED_JUDGE, JudgeLanguage } from "@/lib/judge/languages";
 
 export interface RunResults {
   passed: boolean;
@@ -39,7 +40,9 @@ export function useProblem(slug: string) {
     return problem.starterCode.python; // Default to Python
   });
 
-  const [language, setLanguage] = useState<"python" | "javascript" | "java" | "cpp">("python");
+  // Default to a language the current deployment can actually run — python has no runtime
+  // on serverless, so starting there would greet hosted visitors with a broken editor.
+  const [language, setLanguage] = useState<JudgeLanguage>(IS_HOSTED_JUDGE ? "javascript" : "python");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [currentSubmission, setCurrentSubmission] = useState<Submission | null>(null);
   const [isRunning, setIsRunning] = useState(false);

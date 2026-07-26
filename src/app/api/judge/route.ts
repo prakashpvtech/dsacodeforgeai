@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { executeInSandbox } from "@/lib/judge/sandbox";
 import { generateWrapperCode } from "@/lib/judge/wrapper-generator";
 import { compareOutputs } from "@/lib/judge/comparators";
+import { JUDGE_LANGUAGES, isLanguageRunnable } from "@/lib/judge/languages";
 import { PROBLEMS } from "@/lib/problems-data";
 
 // In-memory rate limiting for beta mitigation
@@ -32,8 +33,16 @@ export async function POST(req: NextRequest) {
     if (typeof code !== "string" || code.length > 50000) {
       return NextResponse.json({ error: "Payload too large or invalid" }, { status: 400 });
     }
-    if (typeof language !== "string" || !["python", "javascript", "java", "cpp"].includes(language)) {
+    if (typeof language !== "string" || !JUDGE_LANGUAGES.some((l) => l.id === language)) {
       return NextResponse.json({ error: "Unsupported language" }, { status: 400 });
+    }
+    // Fail with an explanation rather than surfacing "python3: command not found" from the
+    // shell when the runtime is simply absent on this deployment.
+    if (!isLanguageRunnable(language)) {
+      return NextResponse.json(
+        { error: `${language} is not available on the hosted demo, which runs JavaScript only. Clone the repo to run it locally.` },
+        { status: 400 }
+      );
     }
 
     // Security: Basic IP rate limiting

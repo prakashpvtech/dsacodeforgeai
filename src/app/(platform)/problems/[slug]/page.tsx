@@ -16,6 +16,12 @@ import {
   Code2,
 } from "lucide-react";
 import { useProblem } from "@/features/problems/hooks/useProblem";
+import {
+  IS_HOSTED_JUDGE,
+  JUDGE_LANGUAGES,
+  JudgeLanguage,
+  isLanguageRunnable,
+} from "@/lib/judge/languages";
 import MentorChat from "@/features/ai-mentor/components/MentorChat";
 import CodeReview from "@/features/ai-mentor/components/CodeReview";
 
@@ -313,14 +319,20 @@ export default function ProblemArenaPage({ params }: PageProps) {
                 <span className="text-xs text-slate-400 font-semibold">Language:</span>
                 <select
                   value={language}
-                  onChange={(e) => handleLanguageChange(e.target.value as "python" | "javascript" | "java" | "cpp")}
+                  onChange={(e) => handleLanguageChange(e.target.value as JudgeLanguage)}
                   className="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-violet-500/50"
                 >
-                  <option value="python">Python</option>
-                  <option value="javascript">JavaScript</option>
-                  <option value="java">Java</option>
-                  <option value="cpp">C++</option>
+                  {JUDGE_LANGUAGES.map(({ id, label }) => (
+                    <option key={id} value={id} disabled={!isLanguageRunnable(id)}>
+                      {label}{isLanguageRunnable(id) ? "" : " — local only"}
+                    </option>
+                  ))}
                 </select>
+                {IS_HOSTED_JUDGE && (
+                  <span className="text-xs text-slate-500">
+                    This demo runs JavaScript; the other runtimes need a local checkout.
+                  </span>
+                )}
               </div>
 
               {/* Reset layout or settings could go here */}
