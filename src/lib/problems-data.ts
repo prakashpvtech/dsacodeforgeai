@@ -381,14 +381,14 @@ function generateProblems(): Problem[] {
     let javaReturn = "int";
     let cppReturn = "int";
     
-    let description = `Given the input parameters, write an optimized solution to solve **${title}**.
+    const description = `Given the input parameters, write an optimized solution to solve **${title}**.
 
 ### Problem Description
 Design a program that processes the input and returns the correct result according to structural rules.
 
 This problem falls under the **${category}** topic. Try to optimize for both time complexity and auxiliary space.`;
     
-    let constraints = [
+    const constraints = [
       "1 <= inputs.length <= 10^5",
       "Values are bounds within [-10^6, 10^6]"
     ];

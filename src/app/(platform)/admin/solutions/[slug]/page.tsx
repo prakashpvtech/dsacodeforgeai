@@ -435,7 +435,7 @@ export default function SolutionEditorPage({ params }: { params: Promise<{ slug:
                       {diagnosticStep === -1 && (
                         <div className="text-zinc-500 flex flex-col items-center justify-center h-full gap-3">
                           <SearchCode className="w-8 h-8 text-zinc-600" />
-                          <p>Click "Run Internal Diagnostics" to perform a deep inspection.</p>
+                          <p>Click &quot;Run Internal Diagnostics&quot; to perform a deep inspection.</p>
                         </div>
                       )}
 

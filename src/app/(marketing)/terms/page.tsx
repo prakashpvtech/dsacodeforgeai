@@ -15,7 +15,7 @@ export default function TermsPage() {
         <div className="space-y-6 prose prose-invert prose-slate max-w-none">
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">1. Acceptance of Terms</h2>
-            <p>By accessing and using CodeForge AI (the "Platform"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Platform.</p>
+            <p>By accessing and using CodeForge AI (the &quot;Platform&quot;), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Platform.</p>
           </section>
 
           <section>
