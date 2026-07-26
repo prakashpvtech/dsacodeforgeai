@@ -1,11 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Lint is run as a separate concern; don't fail production builds on the
-  // existing lint debt. Type errors are still enforced during the build.
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   async headers() {
     return [
       {
