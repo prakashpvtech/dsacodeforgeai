@@ -11,18 +11,21 @@ export interface SandboxResult {
   timeMs: number;
 }
 
+// Basic regex denylist for Beta (No Docker) — blocks trivial OS command execution and
+// filesystem access. Regex literals, not new RegExp(string): a malformed pattern then fails
+// the build instead of throwing on every request, and the escaping stays readable.
+// ponytail: a denylist is not a sandbox. Real isolation needs a container or a judge
+// service (Piston/Judge0); this only stops the obvious cases.
+export const securityChecks = [
+  { lang: "python", pattern: /import\s+(os|sys|subprocess|shutil|pathlib)|from\s+(os|sys|subprocess|shutil|pathlib)|__import__|eval\s*\(|exec\s*\(/i },
+  { lang: "javascript", pattern: /require\s*\(['"](child_process|fs|os|path)['"]\)|import\s+.*from\s+['"](child_process|fs|os|path)['"]|eval\s*\(/i },
+  { lang: "java", pattern: /java\.lang\.Runtime|java\.io|ProcessBuilder|System\.exit/i },
+  { lang: "cpp", pattern: /<stdlib\.h>|system\s*\(|exec\s*\(|fork\s*\(|<unistd\.h>|<windows\.h>/i },
+];
+
 export async function executeInSandbox(language: string, wrapperCode: string, timeLimitMs: number = 2000): Promise<SandboxResult> {
   const sandboxId = `exec-${Date.now()}-${Math.floor(Math.random() * 100000)}`;
   const tempDir = path.join(os.tmpdir(), "codeforge", sandboxId);
-  
-  // Basic Regex-based AST Scanner for Beta (No Docker)
-  // Prevent trivial OS command execution and file system access
-  const securityChecks = [
-    { lang: "python", pattern: new RegExp("import\\\\s+(os|sys|subprocess|shutil|pathlib)|from\\\\s+(os|sys|subprocess|shutil|pathlib)|(__import__|eval\\\\s*\\\\(|exec\\\\s*\\\\()", "i") },
-    { lang: "javascript", pattern: new RegExp("require\\\\s*\\\\(['\\\"](child_process|fs|os|path)['\\\"]\\\\)|import\\\\s+.*from\\\\s+['\\\"](child_process|fs|os|path)['\\\"]|eval\\\\s*\\\\(", "i") },
-    { lang: "java", pattern: new RegExp("java\\\\.lang\\\\.Runtime|java\\\\.io|ProcessBuilder|System\\\\.exit", "i") },
-    { lang: "cpp", pattern: new RegExp("<stdlib\\\\.h>|system\\\\s*\\\\(|exec\\\\s*\\\\(|fork\\\\s*\\\\(|<unistd\\\\.h>|<windows\\\\.h>", "i") }
-  ];
 
   const check = securityChecks.find(c => c.lang === language);
   if (check && check.pattern.test(wrapperCode)) {
